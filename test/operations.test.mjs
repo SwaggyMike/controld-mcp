@@ -165,6 +165,13 @@ test("domain check labels the verdict and sends no token to the resolver", async
   );
   assert.ok(lookup, "queries the endpoint's own resolver");
   assert.equal(lookup.headers.Authorization, undefined);
+
+  const withPath = await checkDomain(
+    new ControlDClient(config),
+    "ads.example.com/page",
+    "router",
+  );
+  assert.equal(withPath.domain, "ads.example.com");
 });
 
 test("enabling rules sends only the status and refuses unknown rules", async (context) => {

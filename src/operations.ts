@@ -7,7 +7,7 @@ import {
   stringValue,
   unwrapBody,
 } from "./client.js";
-import { normalizeHostname } from "./domain.js";
+import { hostnameFromContext, normalizeHostname } from "./domain.js";
 
 export type RuleAction = "block" | "bypass" | "redirect";
 
@@ -136,7 +136,8 @@ export async function checkDomain(
   site: string,
   endpointSelector?: string,
 ): Promise<unknown> {
-  const hostname = normalizeHostname(site);
+  // Accepts a bare domain, a full URL, or a domain with a path, as the tool description promises.
+  const hostname = hostnameFromContext(site);
   if (hostname.startsWith("*.")) {
     throw new ControlDApiError("check_domain needs an exact domain, not a wildcard.");
   }

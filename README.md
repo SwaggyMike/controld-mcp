@@ -6,7 +6,7 @@ It can inspect profiles and endpoints, diagnose recent blocked DNS queries, paus
 
 ## Setup
 
-Requires Node.js 20 or newer and a dedicated Control D **write** token. Restrict the token to trusted source IPs in Control D when possible.
+Requires Node.js 22 or newer and a dedicated Control D **write** token. Restrict the token to trusted source IPs in Control D when possible.
 
 ```bash
 npm install
